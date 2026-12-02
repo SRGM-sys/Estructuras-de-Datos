@@ -1,0 +1,18 @@
+# Ejecutables (Windows y Linux/macOS)
+*.exe
+*.out
+*.app
+
+# Archivos objeto y compilados intermedios
+*.o
+*.obj
+*.d
+
+# Carpetas de compilación comunes
+build/
+bin/
+out/
+
+# Si tu ejecutable en Linux/Mac no tiene extensión, pon su nombre exacto:
+# programa
+# main
