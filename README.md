@@ -27,5 +27,5 @@ estructuras-de-datos/
 ---
 
 <div align="center">
-  <img src="assets/closing.gif" alt="Closing GIF" width="320" />
+  <img src="Assets/closing.gif" alt="Closing GIF" width="320" />
 </div>
