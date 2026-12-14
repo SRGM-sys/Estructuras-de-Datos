@@ -1,4 +1,5 @@
 // TDA linkedList (Simplemente Enlazada)
+
 /* -- NUEVO OPERADOR --
 Operador Arrow (->): Sirve para acceder a los métodos o atributos de un puntero
 */
@@ -156,7 +157,7 @@ public:
 		else if(i == count) addLast(element);
 		
 		else{
-			Node* previous = getNode(index - 1);
+			Node* previous = getNode(i - 1);
 			Node* newNode = new Node(element);
 			newNode->next = previous->next;
 			previous->next = newNode;
@@ -225,6 +226,11 @@ public:
 		}
 		oss << "]";
 		return oss.str();
+	}
+	
+	friend std::ostream& operator<<(std::ostream& os, const LinkedList<E>& list){
+		os << list.toString();
+		return os;
 	}
 };
 

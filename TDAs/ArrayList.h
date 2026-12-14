@@ -1,15 +1,35 @@
 // Vamos a crear el TDA ArrayList (Vector en c++)
 
-/*
+/* COSAS IMPORTANTES
 Constuctor: Se construye el objeto normalmente
 Constructor Copia: Se llama cuando se crea un nuevo objeto y es igual a uno ya creado
 Operador Asignación (=): Se llama cuando ambos objetos están creados y necesito que sean iguales
 Destructor: Se llama automáticamente cuando termina el programa y libera memoria
+Función amiga: Permite crear reglas de como la clase se comporta ante "<<", ">>", "+", "!=", etc;
+*/
+
+//-------------------------------------------------------------------------------
+
+/* OPERADORES BINARIOS EN C++
+Todo operador binario tiene dos lados: IZQUIERDA (operador) DERECHA.
+
+1. Cuando tenemos el formato ESTA_CLASE (operador) OTRA_CLASE
+   Ejemplos: lista1 = lista2; | lista1 != lista2; | miVector + 5;
+   Aquí no hace falta 'friend' porque el objeto de la izquierda es 'this' (tu propia clase),
+   y tú tienes control total sobre su código.
+
+2. Cuando tenemos el formato OTRA_CLASE (operador) ESTA_CLASE
+   Ejemplos: cout << lista; | cin >> lista; | 5 + miVector;
+   Como no podemos modificar el código de clases externas (como std::ostream o tipos primitivos
+   como int) para agregarles métodos, creamos una función fuera de la clase. Le ponemos 'friend'
+   para darle permiso de acceder a los atributos/métodos privados de ESTA_CLASE si los necesita.
 */
 
 
-// Esto de aquí sirve para que esto solo se llame una única vez y evitar duplicados
-#pragma once
+// Guardas de inclusión de cabeceras
+#ifndef ARRAYLIST_H
+#define ARRAYLIST_H
+
 #include <iostream>
 #include <string>
 #include <sstream>    // Construir toString() con datos genéricos
@@ -54,6 +74,8 @@ private:
 	
 public:
 	
+	// ======================== CICLO DE VIDA ================================
+	
 	// Constructor por defecto
 	ArrayList(int initialCapacity = 10){
 		capacity = initialCapacity;
@@ -81,6 +103,7 @@ public:
 	~ArrayList(){
 		delete[] elements;
 	}
+	
 
 	// ========================== IMPLEMENTACIÓN ARRAYLIST ===================
 	void addFirst(const E& e){
@@ -158,6 +181,9 @@ public:
 		return oldElement;
 	}
 	
+	
+	// ============================== UTILIDADES ==================================
+	
 	std::string toString() const{
 		std::ostringstream oss;
 		oss << "[";
@@ -171,4 +197,13 @@ public:
 		oss << "]";
 		return oss.str();
 	}
+	
+	// Función amiga para cout<<lista
+	friend std::ostream& operator<<(std::ostream& os, const ArrayList<E>& list){
+		os << list.toString();
+		return os;
+	}
+	
 };
+
+#endif
