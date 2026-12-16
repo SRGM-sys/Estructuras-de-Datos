@@ -62,6 +62,12 @@ private:
 		}
 	}
 	
+	// Esto es si añadimos elementos a una lista vacía
+	void configurarVacio(Node* newNode){
+		head = newNode;
+		tail = newNode;
+	}
+	
 	
 public:
 	
@@ -98,23 +104,23 @@ public:
 	
 	void addFirst(const E& e){
 		Node* newNode = new Node(e);
-		newNode->next = head;
-		head = newNode;
 		
-		// Si la lista estaba vacía, el primer nodo también es el último
-		if(tail == nullptr){
-			tail = newNode;
+		if(isEmpty()) configurarVacio(newNode);
+		
+		else{
+			newNode->next = head;
+			head = newNode;
 		}
+		
 		count++;
 	}
 	
 	void addLast(const E& e){
 		Node* newNode = new Node(e);
 		
-		if(isEmpty()){
-			head = newNode;
-			tail = newNode;
-		} else{
+		if(isEmpty()) configurarVacio(newNode);
+		
+		else{
 			tail->next = newNode;
 			tail = newNode;
 		}
