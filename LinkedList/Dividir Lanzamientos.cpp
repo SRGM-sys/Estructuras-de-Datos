@@ -75,4 +75,4 @@ LinkedList<int>* dividirLanzamientos(LinkedList<int>& lista){
 
 }
 
-
+// Hola, k hace
