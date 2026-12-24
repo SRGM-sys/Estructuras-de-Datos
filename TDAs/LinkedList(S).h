@@ -23,10 +23,8 @@ private:
 		E data;
 		Node* next;
 		
-		Node(const E& element){
-			data = element;
-			next = nullptr;
-		}
+		Node(const E& element) : data(element), next(nullptr) {}
+
 	};
 	
 	Node* head; 
@@ -237,6 +235,50 @@ public:
 	friend std::ostream& operator<<(std::ostream& os, const LinkedList<E>& list){
 		os << list.toString();
 		return os;
+	}
+	
+	// ========================== ITERADOR ====================================
+	class Iterator{
+		private:
+			Node* current;
+			
+		public:
+			Iterator(Node* node){
+				current = node;
+			}
+			
+			E& operator*() const{
+				return current->data;
+			}
+			
+			Iterator& operator++(){
+				if(current != nullptr){
+					current = current->next;
+				}
+				return *this;
+			}
+			
+			Iterator operator++(int){
+				Iterator temp = *this;
+				++(*this);
+				return temp;
+			}
+			
+			bool operator==(const Iterator& other) const{
+				return current == other.current;
+			}
+			
+			bool operator!=(const Iterator& other) const{
+				return current != other.current;
+			}
+	};
+	
+	Iterator begin() const{
+		return Iterator(head);
+	}	
+	
+	Iterator end() const{
+		return Iterator(nullptr);
 	}
 };
 
